@@ -1,28 +1,35 @@
-import './App.css';
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import Checkout from './pages/Checkout';
+import Cart from './components/Cart';
+import { products } from './products';
+import ProductList from './components/ProductList'; // تأكد من إضافة هذا الاستيراد
 
 function App() {
+  const [cartItems, setCartItems] = useState([]);
+  const addToCart = (product) => setCartItems([...cartItems, product]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src="Octocat.png" className="App-logo" alt="logo" />
-        <p>
-          GitHub Codespaces <span className="heart">♥️</span> React
-        </p>
-        <p className="small">
-          Edit <code>src/App.jsx</code> and save to reload.
-        </p>
-        <p>
-          <a
-            className="App-link"
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn React
-          </a>
-        </p>
-      </header>
-    </div>
+    <Router>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home addToCart={addToCart} />} />
+        <Route path="/products" element={<ProductList products={products} addToCart={addToCart} />} /> {/* صفحة Products */}
+        <Route path="/cart" element={<Cart cartItems={cartItems} />} />
+        <Route path="/checkout" element={
+          <Checkout 
+            cartItems={cartItems} 
+            total={cartItems.reduce((acc, item) => acc + item.price, 0)} 
+          />} 
+        />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </Router>
   );
 }
 

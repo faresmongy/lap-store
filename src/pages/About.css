@@ -1,0 +1,41 @@
+.about-container {
+  padding: 2rem;
+  background-color: #f2f7ff; /* خلفية هادئة */
+  color: #333;
+  font-family: 'Arial', sans-serif;
+}
+
+.designer-name {
+  font-size: 3rem;
+  text-align: center;
+  color: #ff6600; /* لون مميز لاسم المصمم */
+  margin-bottom: 1rem;
+}
+
+h2 {
+  text-align: center;
+  color: #0055ff;
+  margin-bottom: 2rem;
+}
+
+.about-section {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.about-section:hover {
+  transform: translateY(-5px);
+}
+
+.about-section h3 {
+  color: #ff6600;
+  margin-bottom: 0.5rem;
+}
+
+.about-section.highlight {
+  background-color: #ffe6cc; /* لون مميز للأقسام المهمة */
+}
