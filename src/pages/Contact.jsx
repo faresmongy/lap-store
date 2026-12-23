@@ -27,7 +27,7 @@ const Contact = () => {
       <div className="contact-card">
         <h3>البريد الإلكتروني</h3>
         <p>للاستفسارات أو الدعم يمكنك مراسلتنا عبر البريد الإلكتروني:</p>
-        <a href="lapstory@lapstore.com">info@lapstore.com</a>
+        <a href="mailto:info@lapstore.com">info@lapstore.com</a>
       </div>
     </div>
   );
