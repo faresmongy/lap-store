@@ -126,7 +126,7 @@ Build for production with `npm run build`; the output goes to `dist/` and
 
 - **React with Vite, no backend.** The storefront is static, so it deploys anywhere and costs nothing to keep up; there is nothing to run or secure.
 - **The catalogue is a plain array in `src/products.js` rather than a CMS.** The stock is demo data, and a CMS would be a service to maintain for data that does not change.
-- **The cart is React state, not `localStorage`.** A reload starts clean, which is the honest behaviour for a storefront that cannot take an order.
+- **The cart is React state, not `localStorage`.** A reload starts clean, which keeps the storefront honest about what it does: it builds an order and hands it to WhatsApp, it does not keep a basket across visits.
 - **Right-to-left is set on the document with CSS**, so the layout rules are the same in both directions.
 
 ## Problems hit and how they were fixed
