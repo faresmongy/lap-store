@@ -1,7 +1,8 @@
 # Lap Store
 
 An Arabic storefront for imported laptops, built with React and Vite. Customers
-browse a catalogue of used machines, add laptops to a cart and see the total.
+browse a catalogue of used machines, add laptops to a cart and send the order
+to the shop on WhatsApp.
 
 **Live:** https://lap-store-two.vercel.app
 
@@ -16,10 +17,11 @@ Everything the page shows comes from two places:
 - the catalogue, a plain JavaScript array in `src/products.js`
 - the cart, which lives in React state inside `src/App.jsx`
 
-Because of that, the cart is empty again after a page reload, and nothing is
-submitted anywhere. The checkout page lists the items and their total and shows
-a `Pay Now` button, but that button has no handler: no order is created, no
-message is sent, no money moves.
+Because of that, the cart is empty again after a page reload. The checkout page
+lists every line with its quantity and the running total, and its button opens a
+WhatsApp chat with the whole order written out. Nothing leaves the browser until
+the customer presses send in WhatsApp, and there is no payment anywhere in the
+app.
 
 ## The data is demo data
 
@@ -35,6 +37,8 @@ real prices.
   screen size and a photo
 - A cart: add a laptop, raise or lower its quantity, remove the line, and see the
   running total
+- A checkout page that lists each line with its quantity and line total, and a
+  button that opens WhatsApp with the order as the message text
 - Pages for home, the catalogue, about and contact
 - An Arabic, right to left interface
 - A production build served by Vercel
@@ -64,6 +68,10 @@ views, at 390 by 844.
 | --- | --- |
 | ![Cart with two laptops](docs/screenshots/cart.png) | ![Empty cart](docs/screenshots/cart-empty.png) |
 
+| Checkout with the same order |
+| --- |
+| ![Checkout page with two lines, their quantities and the WhatsApp order button](docs/screenshots/checkout.png) |
+
 | Home on a phone | Catalogue on a phone | Cart on a phone |
 | --- | --- | --- |
 | ![Home page at 390 pixels wide](docs/screenshots/home-mobile.png) | ![Catalogue at 390 pixels wide](docs/screenshots/products-mobile.png) | ![Cart at 390 pixels wide](docs/screenshots/cart-mobile.png) |
@@ -74,7 +82,7 @@ What the code actually does today:
 
 - **Empty cart.** `Cart` shows `السلة فارغة` and nothing else. See the empty cart
   screenshot above.
-- **Empty checkout.** `Checkout` shows `Your cart is empty`.
+- **Empty checkout.** `Checkout` shows `السلة فارغة`.
 - **No products.** There is no such state. `ProductList` maps over the array it is
   given, so an empty catalogue would render the heading over an empty grid with no
   message. The catalogue is a hard coded array, so this does not happen in practice.
@@ -88,16 +96,19 @@ What the code actually does today:
 
 ## Tests
 
-The cart logic lives in `src/cart.js`, separate from the components, so it can be
-tested on its own. `src/cart.test.js` covers adding a laptop, adding the same
-laptop twice, removing a line, changing a quantity, dropping a line when its
-quantity goes to zero, and the total. `src/Cart.test.jsx` covers the empty state
-and the buttons, and `src/App.test.jsx` checks that the storefront renders with
-its catalogue.
+The cart logic lives in `src/cart.js` and the order message in `src/whatsapp.js`,
+separate from the components, so both can be tested on their own. `src/cart.test.js`
+covers adding a laptop, adding the same laptop twice, removing a line, changing a
+quantity, dropping a line when its quantity goes to zero, and the total.
+`src/whatsapp.test.js` checks the order text and the WhatsApp link it builds.
+`src/Cart.test.jsx` and `src/Checkout.test.jsx` cover the empty states, the
+buttons, the quantities on the checkout page and its WhatsApp link. `src/App.test.jsx`
+walks the real path a customer takes: add a laptop, open the cart, press the
+checkout button and land on a checkout page that still has the laptop in it.
 
 ```bash
 npm install
-npx vitest run     # 18 tests, 3 files
+npx vitest run     # 25 tests, 5 files
 npm test           # the same suite in watch mode
 ```
 
@@ -114,7 +125,9 @@ Build for production with `npm run build`; the output goes to `dist/` and
 ## Known limitations
 
 - The cart is not saved, so a reload empties it.
-- There is no payment and no order: the checkout page only lists the cart.
+- There is no payment. An order leaves the app as a WhatsApp message, and the
+  WhatsApp number and the phone number on the site are placeholders, so the chat
+  opens with the demo number until the real one is put in `src/whatsapp.js`.
 - `src/pages/Product.jsx` is an empty file and no route uses it; there is no single
   product page.
 - The contact details are placeholders.
