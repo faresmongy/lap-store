@@ -64,9 +64,9 @@ views, at 390 by 844.
 | --- | --- |
 | ![Cart with two laptops](docs/screenshots/cart.png) | ![Empty cart](docs/screenshots/cart-empty.png) |
 
-| Home on a phone | Catalogue on a phone |
-| --- | --- |
-| ![Home page at 390 pixels wide](docs/screenshots/home-mobile.png) | ![Catalogue at 390 pixels wide](docs/screenshots/products-mobile.png) |
+| Home on a phone | Catalogue on a phone | Cart on a phone |
+| --- | --- | --- |
+| ![Home page at 390 pixels wide](docs/screenshots/home-mobile.png) | ![Catalogue at 390 pixels wide](docs/screenshots/products-mobile.png) | ![Cart at 390 pixels wide](docs/screenshots/cart-mobile.png) |
 
 ## Empty and error states
 
@@ -113,8 +113,6 @@ Build for production with `npm run build`; the output goes to `dist/` and
 
 ## Known limitations
 
-- The navigation bar does not collapse on narrow screens: at 390 pixels the last
-  two links are cut off, as the mobile screenshot shows.
 - The cart is not saved, so a reload empties it.
 - There is no payment and no order: the checkout page only lists the cart.
 - `src/pages/Product.jsx` is an empty file and no route uses it; there is no single
