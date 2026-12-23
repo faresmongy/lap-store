@@ -8,10 +8,10 @@ const Navbar = () => {
       <div className="logo">LAP STORE</div>
       <ul className="nav-links">
         <li><Link to="/">الرئيسية</Link></li>
-        <li><Link to="/products">Products</Link></li> {/* هنا الرابط */}
-        <li><Link to="/about">About</Link></li>
-        <li><Link to="/contact">Contact</Link></li>
-        <li><Link to="/cart">Cart</Link></li>
+        <li><Link to="/products">المنتجات</Link></li> {/* هنا الرابط */}
+        <li><Link to="/about">من نحن</Link></li>
+        <li><Link to="/contact">تواصل معنا</Link></li>
+        <li><Link to="/cart">السلة</Link></li>
       </ul>
     </nav>
   );

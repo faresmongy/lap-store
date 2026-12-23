@@ -7,7 +7,7 @@ import Contact from './pages/Contact';
 import Checkout from './pages/Checkout';
 import Cart from './components/Cart';
 import { products } from './products';
-import { addItem, changeQuantity, removeItem, cartTotal } from './cart';
+import { addItem, changeQuantity, removeItem } from './cart';
 import ProductList from './components/ProductList'; // تأكد من إضافة هذا الاستيراد
 
 function App() {
@@ -30,12 +30,7 @@ function App() {
             onQuantityChange={changeCartQuantity}
           />
         } />
-        <Route path="/checkout" element={
-          <Checkout 
-            cartItems={cartItems} 
-            total={cartTotal(cartItems)} 
-          />} 
-        />
+        <Route path="/checkout" element={<Checkout cartItems={cartItems} />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>

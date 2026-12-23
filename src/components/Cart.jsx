@@ -1,8 +1,10 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Cart.css';
 import { cartTotal } from '../cart';
 
 const Cart = ({ cartItems, onRemove, onQuantityChange }) => {
+  const navigate = useNavigate();
   const totalPrice = cartTotal(cartItems);
 
   return (
@@ -40,7 +42,7 @@ const Cart = ({ cartItems, onRemove, onQuantityChange }) => {
             </div>
           ))}
           <div className="total-price">الإجمالي: {totalPrice} جنيه</div>
-          <button onClick={() => window.location.href = '/checkout'}>
+          <button type="button" onClick={() => navigate('/checkout')}>
             إتمام الشراء
           </button>
         </>

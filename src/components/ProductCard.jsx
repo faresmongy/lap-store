@@ -11,7 +11,7 @@ const ProductCard = ({ product, addToCart }) => {
       <p><strong>الذاكرة:</strong> {product.ram}</p>
       <p><strong>التخزين:</strong> {product.storage}</p>
       <p><strong>الشاشة:</strong> {product.screen}</p>
-      <button onClick={() => addToCart(product)}>طلب عبر واتساب</button>
+      <button onClick={() => addToCart(product)}>أضف إلى السلة</button>
     </div>
   );
 };
