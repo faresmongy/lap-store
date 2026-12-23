@@ -122,6 +122,19 @@ npm run dev        # http://localhost:3000
 Build for production with `npm run build`; the output goes to `dist/` and
 `npm run preview` serves it.
 
+## Technical decisions
+
+- **React with Vite, no backend.** The storefront is static, so it deploys anywhere and costs nothing to keep up; there is nothing to run or secure.
+- **The catalogue is a plain array in `src/products.js` rather than a CMS.** The stock is demo data, and a CMS would be a service to maintain for data that does not change.
+- **The cart is React state, not `localStorage`.** A reload starts clean, which is the honest behaviour for a storefront that cannot take an order.
+- **Right-to-left is set on the document with CSS**, so the layout rules are the same in both directions.
+
+## Problems hit and how they were fixed
+
+- The repository carried a committed build output and the leftovers of the template it started from, which made it look like a build artefact dump. Both were removed, and the build output is ignored.
+- The navigation and the cart were unusable on a phone. The layout was reworked so both stay reachable at a small width.
+- The dependencies were pinned to versions with known advisories. They were moved to patched versions.
+
 ## Known limitations
 
 - The cart is not saved, so a reload empties it.
