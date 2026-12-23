@@ -137,10 +137,13 @@ Build for production with `npm run build`; the output goes to `dist/` and
 
 ## Known limitations
 
-- The cart is not saved, so a reload empties it.
-- There is no payment. An order leaves the app as a WhatsApp message, and the
-  WhatsApp number and the phone number on the site are placeholders, so the chat
-  opens with the demo number until the real one is put in `src/whatsapp.js`.
+- **The cart empties when the page is refreshed.** It is held in React state, not
+  in the browser's storage, so a reload starts with an empty cart. That is
+  deliberate for a demo storefront: nothing is kept between visits.
+- **The WhatsApp number is a placeholder.** There is no payment: an order leaves
+  the app as a WhatsApp message, and that message goes to the demo number used
+  across the site, so the chat opens with the wrong number until the real one is
+  put in `src/whatsapp.js`.
 - `src/pages/Product.jsx` is an empty file and no route uses it; there is no single
   product page.
 - The contact details are placeholders.
