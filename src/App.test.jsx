@@ -1,9 +1,11 @@
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeDefined();
+describe('App', () => {
+  test('renders the storefront with the catalogue', () => {
+    render(<App />);
+    expect(screen.getAllByText(/LAP STORE/).length).toBeGreaterThan(0);
+    expect(screen.getByText('Dell Latitude 5480')).toBeTruthy();
+  });
 });
