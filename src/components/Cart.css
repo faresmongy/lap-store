@@ -67,3 +67,31 @@
 .cart-container button:hover {
   background-color: #e65c00;
 }
+
+/* Quantity controls and the remove button inside a cart line. */
+.cart-container .cart-item button {
+  display: inline-block;
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  font-size: 1rem;
+  border-radius: 6px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quantity-controls .quantity-value {
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+.cart-container .cart-item .remove-button {
+  background-color: #b23b3b;
+}
+
+.cart-container .cart-item .remove-button:hover {
+  background-color: #8f2c2c;
+}
