@@ -13,7 +13,7 @@ const Contact = () => {
       <div className="contact-card">
         <h3>واتساب</h3>
         <p>يمكنك مراسلتنا مباشرة على واتساب للحصول على الدعم الفوري.</p>
-        <a href="https://wa.me/01151873512" target="_blank" rel="noopener noreferrer">
+        <a href="https://wa.me/201234567890" target="_blank" rel="noopener noreferrer">
           تواصل عبر واتساب
         </a>
       </div>
